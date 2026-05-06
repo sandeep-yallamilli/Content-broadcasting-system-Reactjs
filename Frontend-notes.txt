@@ -1,0 +1,56 @@
+EduBroadcast – Frontend Documentation
+=====================================
+
+1) Project Structure
+-------------------
+The project follows a clean, modular architecture originally centered around Next.js, and fully migrated to a React SPA using Vite and React Router.
+- src/app: Route-based page components leveraging React Router Dom.
+- src/components: UI and logic-heavy components separated into 'ui', 'dashboard', and 'forms'.
+- src/services: Abstracted API layer using Axios. No direct API calls are made in components.
+- src/hooks: Custom React hooks and TanStack Query (React Query) wrappers for data fetching.
+- src/lib: Core configurations (API client, mock adapter).
+- src/utils: Shared helpers and Zod validation schemas.
+
+2) Authentication Flow
+---------------------
+- Authentication is managed via a React Context (AuthContext).
+- On login, the credentials are validated (via Zod) and sent to the auth.service.
+- A JWT token (simulated in mock) is stored in the client state and localStorage for persistence.
+- An Axios interceptor automatically attaches the 'Authorization' bearer token to all outgoing requests.
+- Unauthenticated users are automatically redirected to the /login page via a layout-level guard.
+
+3) Role-Based Routing
+--------------------
+- The application distinguishes between 'teacher' and 'principal' roles.
+- Middleware/Layout logic checks the user role in the AuthContext.
+- Users are redirected to their respective dashboards (/teacher/dashboard or /principal/dashboard) upon login.
+- Access to sub-routes (e.g., /principal/pending) is restricted based on the current user's session role.
+
+4) API Integration Approach
+--------------------------
+- Dedicated Service Layer: Every domain (auth, content, approval) has its own service file.
+- Mock Adapter: A built-in mock adapter (lib/mockAdapter.js) allows the app to run fully without a real backend by simulating network delays and data responses.
+- Replaceable Design: Switching to a real backend is as simple as toggling VITE_USE_MOCK=false and pointing to the actual API base URL.
+
+5) State Management Approach
+---------------------------
+- Server State: Managed by TanStack Query (React Query). This handles caching, background refetching (polling on live pages), and loading/error states globally.
+- Global Client State: Handled via React Context (for Auth).
+- Local UI State: Handled via React useState/useReducer within components.
+
+6) Assumptions
+--------------
+- The live broadcast page (/live/:teacherId) polls for new content every 10 seconds to ensure students see the latest approved slides.
+- File uploads are restricted to JPG, PNG, and GIF with a maximum size of 10MB as per the requirements.
+- Rotation duration is expected in seconds and handles the interval between content transitions on the live page.
+
+7) Bonus Features Implemented
+----------------------------
+- React Query / TanStack Query (Caching, Mutations, Loading states)
+- Dark mode (Global glassmorphic dark theme)
+- Drag-and-drop upload (UploadForm handles drag, drop, and file preview)
+- Pagination (Implemented on lists to handle simulated large data)
+- Polling / auto-refresh (Live broadcast page refetches automatically)
+- Reusable components (Found in src/components/ui/)
+- Skeleton loaders (Used while fetching table data)
+- Protected routes (DashboardLayout blocks unauthenticated/unauthorized users)
