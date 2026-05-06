@@ -20,6 +20,11 @@
   ::-webkit-scrollbar       { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { @apply bg-surface-900; }
   ::-webkit-scrollbar-thumb { @apply bg-surface-300 rounded-full; }
+
+  /* Fix: Remove vertical-align from block elements to avoid browser/linter warnings */
+  img, svg, video, canvas, audio, iframe, embed, object {
+    vertical-align: unset;
+  }
 }
 
 /* ── Component classes ────────────────────────────────────────────────────── */
