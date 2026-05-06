@@ -1,25 +1,33 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback } from 'react';
 import { authService } from '@/services/auth.service';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser]       = useState(null);
-  const [token, setToken]     = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  // Rehydrate from localStorage on mount
-  useEffect(() => {
-    const storedToken = localStorage.getItem('cbs_token');
-    const storedUser  = localStorage.getItem('cbs_user');
-    if (storedToken && storedUser) {
-      setToken(storedToken);
-      try { setUser(JSON.parse(storedUser)); } catch { /* ignore */ }
+  const [token, setToken] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('cbs_token');
     }
-    setLoading(false);
-  }, []);
+    return null;
+  });
+
+  const [user, setUser] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const storedUser = localStorage.getItem('cbs_user');
+      try {
+        return storedUser ? JSON.parse(storedUser) : null;
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  });
+
+  const [loading] = useState(false);
+
+  // Sync token/user changes to localStorage is handled in login/logout.
 
   const login = useCallback(async (credentials) => {
     const data = await authService.login(credentials);

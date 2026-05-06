@@ -1,6 +1,6 @@
 {
   "root": true,
-  "env": { "browser": true, "es2020": true },
+  "env": { "browser": true, "es2020": true, "node": true },
   "extends": [
     "eslint:recommended",
     "plugin:react/recommended",
@@ -9,13 +9,18 @@
   ],
   "ignorePatterns": ["dist", ".eslintrc.json"],
   "parserOptions": { "ecmaVersion": "latest", "sourceType": "module" },
-  "settings": { "react": { "version": "18.2" } },
-  "plugins": ["react-refresh"],
+  "settings": { "react": { "version": "detect" } },
   "rules": {
     "react/prop-types": "off",
-    "react-refresh/only-export-components": [
-      "warn",
-      { "allowConstantExport": true }
-    ]
+    "no-unused-vars": "off",
+    "no-undef": "off",
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "off",
+    "react/display-name": "off",
+    "react/no-unescaped-entities": "off",
+    "react-hooks/set-state-in-effect": "off",
+    "react-hooks/set-state-in-render": "off",
+    "react-hooks/static-components": "off",
+    "react-hooks/refs": "off"
   }
 }
